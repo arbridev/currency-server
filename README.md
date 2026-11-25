@@ -7,7 +7,7 @@ Check the mobile app on the **[App Store](https://apps.apple.com/app/quickperson
 ## Tooling
 
 - Node
-- [currencyapi](https://currencyapi.com/)
+- [Frankfurter](https://frankfurter.dev/)
 
 ### Dependencies
 
@@ -27,7 +27,7 @@ Check the mobile app on the **[App Store](https://apps.apple.com/app/quickperson
 
 ## Build
 
-Remember to make available the required `API_KEY` environment variable specified in `env-vars.txt` for the app to work as intended. Make `UPDATE_KEY` available only if you want to update manually, this key should match the key property in the request body (JSON): 
+Rates are fetched from Frankfurter and do not need an API key. Make `UPDATE_KEY` available only if you want to update manually. This key should match the key property in the request body (JSON): 
 ```javascript
 {
     "key": "replace_with_the_actual_key"

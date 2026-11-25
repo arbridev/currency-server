@@ -6,7 +6,7 @@ const port = process.env.PORT || 3000
 const cors = require("cors")
 const bodyParser = require('body-parser')
 const cron = require('node-cron')
-const crontabline = "0 0/6 * * *"
+const crontabline = "8 0/6 * * *"
 // const crontabline = "56 5,11,17,23 * * *"
 // const crontabline = "*/15 * * * * *"
 
@@ -54,12 +54,24 @@ app.get('/', async (req, res) => {
 
 // - Start
 
-app.listen(port, () => {
-  console.log(`Currency app listening on port ${port}`)
-
-  const parser = require('cron-parser')
-  const interval = parser.parseExpression(crontabline)
-  for (let i = 0; i < 5; i++) {
-    console.log('Next cron job run:', interval.next().toISOString())
+async function start() {
+  try {
+    console.log('Updating currencies at startup')
+    const currencies = new Currencies()
+    await currencies.updateCurrencies()
+  } catch (error) {
+    console.error('Initial currency update failed:', error.message)
   }
-})
+
+  app.listen(port, () => {
+    console.log(`Currency app listening on port ${port}`)
+
+    const parser = require('cron-parser')
+    const interval = parser.parseExpression(crontabline)
+    for (let i = 0; i < 5; i++) {
+      console.log('Next cron job run:', interval.next().toISOString())
+    }
+  })
+}
+
+start()
