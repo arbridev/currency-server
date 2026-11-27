@@ -41,7 +41,15 @@ function mapFrankfurterRates(rows) {
 
     const observation = selectedObservation(row)
     const code = String(row.quote).toUpperCase()
-    data[code] = { code, value: observation.rate }
+    data[code] = {
+      code,
+      value: observation.rate,
+      blended: row.rate,
+      date: String(observation.date).slice(0, 10)
+    }
+    if (observation.provider) {
+      data[code].provider = observation.provider
+    }
 
     if (observation.date && (latestDate === null || observation.date > latestDate)) {
       latestDate = observation.date
@@ -63,7 +71,11 @@ function mapFrankfurterRates(rows) {
 function selectedObservation(row) {
   const providers = row.providers
   if (Array.isArray(providers) && providers.length > 0) {
-    return { rate: providers[0].rate, date: providers[0].date }
+    return {
+      rate: providers[0].rate,
+      date: providers[0].date,
+      provider: providers[0].key
+    }
   }
   return { rate: row.rate, date: row.date }
 }

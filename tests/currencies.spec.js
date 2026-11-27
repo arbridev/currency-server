@@ -34,9 +34,20 @@ describe('Test /currencies', () => {
         }
       ])
 
-      expect(json.data.USD.value).to.equal(1)
-      expect(json.data.EUR).to.deep.equal({ code: 'EUR', value: 0.91233 })
-      expect(json.data.VES).to.deep.equal({ code: 'VES', value: 921.48 })
+      expect(json.data.USD).to.deep.equal({ code: 'USD', value: 1 })
+      expect(json.data.EUR).to.deep.equal({
+        code: 'EUR',
+        value: 0.91233,
+        blended: 0.9134,
+        date: '2026-11-24',
+        provider: 'AMCM'
+      })
+      expect(json.data.VES).to.deep.equal({
+        code: 'VES',
+        value: 921.48,
+        blended: 921.48,
+        date: '2026-11-26'
+      })
       expect(json.meta.last_updated_at).to.equal('2026-11-26T00:00:00Z')
     })
   })
