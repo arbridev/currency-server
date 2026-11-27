@@ -63,7 +63,7 @@ async function start() {
     console.error('Initial currency update failed:', error.message)
   }
 
-  app.listen(port, () => {
+  app.listen(port, '127.0.0.1', () => {
     console.log(`Currency app listening on port ${port}`)
 
     const parser = require('cron-parser')
